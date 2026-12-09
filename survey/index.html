@@ -163,13 +163,13 @@ const Q = [
   {id:"industry", sec:"D．你嘅方向", title:"你對香港金融行業有幾了解？", type:"scale5", req:true, lo:"完全唔了解", hi:"好了解"},
   // E
   {id:"intern_now", sec:"E．實習", title:"你而家有冇實習？", type:"choice", req:true,
-    opts:["有，做緊","冇，但搵緊","冇，暫時未打算搵"]},
+    opts:["有，做緊","冇，但想搵實習","冇，暫時未打算搵","其他"], other:true},
   {id:"intern_want", sec:"E．實習", title:"如果做實習，你最想攞到咩？", hint:"請揀 2 個", type:"multi", req:true, min:2, max:2,
     opts:["CV 有嘢寫","實戰經驗","學理財同投資","學創業","識多啲人","試吓自己啱唔啱一行"]},
   {id:"days", sec:"E．實習", title:"星期一至五，你每星期可以返幾多日？", hint:"每次最少 3 個鐘", type:"choice", req:true,
     opts:["1 日","2 日","3 日或以上","學期中唔得，暑假先得","暫時唔得"]},
   // F
-  {id:"phone", sec:"F．聯絡你", title:"你嘅 WhatsApp 電話？", hint:"合適嘅同學，我哋會用 WhatsApp 聯絡你", type:"tel", req:true, ph:"8 位數字"},
+  {id:"phone", sec:"F．聯絡你", title:"你嘅 WhatsApp 電話？", hint:"如果你係合適人選，我哋會用電話或者 WhatsApp 聯絡你", type:"tel", req:true, ph:"8 位數字"},
   {id:"ig", sec:"F．聯絡你", title:"你嘅 IG？", hint:"選填", type:"text", req:false, ph:"@"},
   {id:"referrer", sec:"F．聯絡你", title:"邊個介紹你填呢份問卷？", hint:"選填，冇可以留空", type:"text", req:false, ph:"介紹人名字"},
   {id:"consent", sec:"最後一步", title:"個人資料收集聲明", type:"consent", req:true},
@@ -217,11 +217,11 @@ function render(){
     h = `<div class="screen on">
       <div class="intro-hero"><div class="sec">2026-27</div>
       <h1>大學生找實習及職涯去向調查</h1>
-      <p>畢業後行邊條路？5 分鐘答 21 條問題，即刻攞到一份屬於你嘅個人職涯分析。</p></div>
+      <p>畢業後行邊條路？<br>只需 5 分鐘填完 21 條問題，<br>即刻攞到一份屬於你嘅個人職涯分析。</p></div>
       <ul class="intro-list">
         <li><span class="dot">1</span><span><b>約 5 分鐘</b>：冇標準答案，憑直覺答就得</span></li>
         <li><span class="dot">2</span><span><b>即時分析</b>：你嘅職場類型、能力強弱、價值觀同方向建議</span></li>
-        <li><span class="dot">3</span><span><b>一對一訪談</b>：完成問卷後，我哋會用 WhatsApp 約你做 30 分鐘訪談，詳細傾你嘅分析結果</span></li>
+        <li><span class="dot">3</span><span><b>一對一訪談</b>：我哋會用 WhatsApp 約合適人選做 30 分鐘訪談，詳細傾你嘅分析結果</span></li>
       </ul>
       <div class="money"><span class="amt num">HK$200</span><span>完成訪談即場送上車馬費</span></div>
       <p class="fine" style="margin-top:12px">訪談係輕鬆傾偈形式，主要了解你對職業同實習嘅睇法。名額有限，我哋會按問卷內容優先邀請。</p>
@@ -376,7 +376,7 @@ function flatten(){
     values:(A.values||[]).join("、"),
     plan:A.plan, follow_major:A.follow_major, startup:A.startup, invest:A.invest, salary:A.salary,
     industry:A.industry,
-    intern_now:A.intern_now, intern_want:(A.intern_want||[]).join("、"), days:A.days,
+    intern_now:A.intern_now==="其他"?("其他："+(A.intern_now_other||"")):A.intern_now, intern_want:(A.intern_want||[]).join("、"), days:A.days,
     phone:A.phone, ig:A.ig||"", referrer:A.referrer||"",
     consent:A.consent?"同意":"", marketing:A.marketing?"同意":"",
     result_type:p.type, priority:priority()
@@ -396,7 +396,7 @@ async function submit(){
   const done = ok => {
     const el = document.getElementById("status"); if(!el) return;
     el.innerHTML = ok
-      ? `<h3>下一步：一對一訪談</h3><p>多謝你完成！我哋會喺 3 個工作日內用 WhatsApp 聯絡你，安排 30 分鐘訪談，詳細同你傾呢份分析（名額有限，按問卷內容優先安排）。完成訪談即場送 HK$200 車馬費。</p><p style="margin-top:8px">身邊有同學都想睇吓自己嘅分析？將呢個網頁 send 俾佢就得。</p>`
+      ? `<h3>下一步：一對一訪談</h3><p>多謝你完成！如果你係合適人選，我哋會盡快用電話或者 WhatsApp 聯絡你，安排 30 分鐘訪談，詳細同你傾呢份分析。完成訪談即場送 HK$200 車馬費。</p><p style="margin-top:8px">身邊有同學都想睇吓自己嘅分析？將呢個網頁 send 俾佢就得。</p>`
       : `<h3>提交唔到</h3><p>網絡好似有啲問題。麻煩截圖呢頁，send 俾介紹你填問卷嘅朋友，或者 IG 搵 @ahwai.hk，多謝你！</p>`;
   };
   try{
