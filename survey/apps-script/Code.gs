@@ -63,6 +63,11 @@ function doPost(e) {
   }
 }
 
+/** 用瀏覽器開部署網址會見到呢句，代表連接正常。 */
+function doGet() {
+  return ContentService.createTextOutput('OK：問卷接收程式運作正常');
+}
+
 function getSheet_() {
   const ss = SpreadsheetApp.getActiveSpreadsheet();
   let sheet = ss.getSheetByName(SHEET_NAME);
