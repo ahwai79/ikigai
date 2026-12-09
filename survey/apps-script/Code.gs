@@ -50,7 +50,10 @@ function doPost(e) {
       if (key === 'timestamp') return new Date();
       if (key === 'status' || key === 'note') return '';
       const v = data[key];
-      return v === undefined || v === null ? '' : String(v).slice(0, 500);
+      if (v === undefined || v === null || v === '') return '';
+      const text = String(v).slice(0, 500);
+      // 電話同 IG 當文字儲，避免 Sheet 將電話變數字（例如甩咗開頭嘅 0 或者 +852）
+      return (key === 'phone' || key === 'ig') ? "'" + text : text;
     });
     sheet.appendRow(row);
     return ContentService.createTextOutput(JSON.stringify({ ok: true }))
