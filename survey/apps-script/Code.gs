@@ -91,7 +91,7 @@ function grade_(d) {
   const canWork = ['1 日', '2 日', '3 日或以上'].includes(days);
   const summerOnly = days.indexOf('學期中') === 0;
   const wantIntern = String(d.intern_now || '') !== '冇，暫時未打算搵';
-  const interested = startup >= 7 || invest >= 7;
+  const interested = startup >= 6 || invest >= 6;
   const fullTime = d.plan === '即刻搵全職工' || graduated;
 
   let level;
