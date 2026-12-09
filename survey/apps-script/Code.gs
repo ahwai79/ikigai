@@ -82,7 +82,9 @@ function getSheet_() {
   return sheet;
 }
 
-/** 喺編輯器撳「執行」試一次：會寫入一行測試資料，睇完可以刪走。 */
+/** 喺編輯器撳「執行」試一次：會寫入一行測試資料，並喺「執行記錄」顯示結果。 */
 function testWrite() {
-  doPost({ postData: { contents: JSON.stringify({ name: '測試', priority: '優先約', phone: '00000000' }) } });
+  Logger.log('連接緊嘅 Sheet：' + (SpreadsheetApp.getActiveSpreadsheet() ? SpreadsheetApp.getActiveSpreadsheet().getName() : '搵唔到 Sheet'));
+  const out = doPost({ postData: { contents: JSON.stringify({ name: '測試', priority: '優先約', phone: '00000000' }) } });
+  Logger.log('結果：' + out.getContent());
 }
