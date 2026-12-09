@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-HK">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>大學生職涯去向調查 2026-27｜職場Ikigai</title>
+<meta name="description" content="5 分鐘睇清你嘅職業方向：你係點嘅人、你最重視咩、你想行邊條路。">
+<meta property="og:title" content="大學生職涯去向調查 2026-27">
+<meta property="og:description" content="5 分鐘睇清你嘅職業方向，填完即刻睇到你嘅職場關鍵詞。">
+<style>
+  :root{
+    --ink:#14213d; --ink-2:#3d4a66; --muted:#7a8399;
+    --bg:#f6f3ee; --card:#ffffff; --line:#e6e1d8;
+    --accent:#e07a2f; --accent-soft:#fbe9dc; --ok:#2f8f6b;
+    --radius:18px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"PingFang HK","PingFang TC","Microsoft JhengHei","Noto Sans TC","Heiti TC",sans-serif;
+    background:var(--bg); color:var(--ink); line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:560px;margin:0 auto;min-height:100%;display:flex;flex-direction:column;padding:20px 20px calc(24px + env(safe-area-inset-bottom))}
+  header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}
+  .tag{font-size:12px;letter-spacing:.08em;color:var(--ink-2);font-weight:600}
+  .count{font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
+  .bar{height:6px;background:var(--line);border-radius:99px;overflow:hidden;margin-bottom:22px}
+  .bar>i{display:block;height:100%;width:0;background:var(--accent);border-radius:99px;transition:width .35s ease}
+  main{flex:1;display:flex;flex-direction:column}
+  .screen{display:none;flex-direction:column;flex:1;animation:in .3s ease}
+  .screen.on{display:flex}
+  @keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+  .sec{font-size:12px;font-weight:700;color:var(--accent);letter-spacing:.06em;margin-bottom:6px}
+  h1{font-size:28px;line-height:1.3;margin-bottom:14px}
+  h2{font-size:21px;line-height:1.4;margin-bottom:6px}
+  .hint{font-size:14px;color:var(--muted);margin-bottom:18px}
+  p.lead{font-size:16px;color:var(--ink-2);margin-bottom:14px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px}
+  .intro-list{list-style:none;display:grid;gap:10px;margin:6px 0 18px}
+  .intro-list li{display:flex;gap:10px;font-size:15px;color:var(--ink-2)}
+  .intro-list b{color:var(--ink)}
+  .dot{flex:none;width:24px;height:24px;border-radius:50%;background:var(--accent-soft);color:var(--accent);font-size:13px;font-weight:700;display:grid;place-items:center;margin-top:1px}
+  .fine{font-size:12px;color:var(--muted)}
+  input[type=text],input[type=tel],select,textarea{
+    width:100%;font:inherit;font-size:17px;color:var(--ink);background:var(--card);
+    border:1.5px solid var(--line);border-radius:14px;padding:14px 16px;outline:none;transition:border-color .2s
+  }
+  input:focus,select:focus{border-color:var(--accent)}
+  .opts{display:grid;gap:10px}
+  .opts.two{grid-template-columns:1fr 1fr}
+  .opt{
+    font:inherit;font-size:16px;text-align:left;color:var(--ink);background:var(--card);
+    border:1.5px solid var(--line);border-radius:14px;padding:13px 16px;cursor:pointer;
+    transition:border-color .15s,background .15s;display:flex;align-items:center;gap:10px
+  }
+  .opt:hover{border-color:#cfc7ba}
+  .opt.sel{border-color:var(--accent);background:var(--accent-soft);font-weight:600}
+  .opt .k{flex:none;width:22px;height:22px;border-radius:6px;border:1.5px solid #cfc7ba;display:grid;place-items:center;font-size:12px;color:#fff}
+  .opt.sel .k{background:var(--accent);border-color:var(--accent)}
+  .scale{display:grid;grid-template-columns:repeat(10,1fr);gap:6px}
+  .scale.five{grid-template-columns:repeat(5,1fr)}
+  .scale button{font:inherit;font-size:16px;font-weight:600;padding:12px 0;border-radius:12px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+  .scale button.sel{background:var(--accent);border-color:var(--accent);color:#fff}
+  .ends{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);margin-top:6px}
+  .rate-row{padding:12px 0;border-bottom:1px solid var(--line)}
+  .rate-row:last-child{border-bottom:none}
+  .rate-row .lab{font-size:15px;font-weight:600;margin-bottom:8px}
+  .nav{display:flex;gap:10px;margin-top:auto;padding-top:22px}
+  .btn{font:inherit;font-size:17px;font-weight:700;border:none;border-radius:14px;padding:15px 18px;cursor:pointer;transition:opacity .2s,transform .1s}
+  .btn:active{transform:scale(.98)}
+  .btn.primary{flex:1;background:var(--ink);color:#fff}
+  .btn.primary:disabled{opacity:.35;cursor:not-allowed}
+  .btn.ghost{background:transparent;color:var(--ink-2);border:1.5px solid var(--line)}
+  .err{color:#c0392b;font-size:14px;margin-top:10px;min-height:20px}
+  .consent{font-size:13px;color:var(--ink-2);max-height:220px;overflow:auto;background:#faf8f4;border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:14px}
+  .consent ol{padding-left:18px;display:grid;gap:4px}
+  .check{display:flex;gap:10px;align-items:flex-start;font-size:15px;cursor:pointer;margin-bottom:10px}
+  .check input{width:20px;height:20px;accent-color:var(--accent);margin-top:3px;flex:none}
+  /* result */
+  .result-hero{background:var(--ink);color:#fff;border-radius:var(--radius);padding:24px 20px;margin-bottom:14px}
+  .result-hero .sec{color:#f4b183}
+  .result-hero h1{color:#fff;font-size:30px;margin-bottom:8px}
+  .result-hero p{color:#d6dbe6;font-size:15px}
+  .pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+  .pill{font-size:13px;font-weight:600;background:var(--accent-soft);color:#a24d12;border-radius:99px;padding:5px 12px}
+  .rcard{margin-bottom:12px}
+  .rcard h3{font-size:15px;margin-bottom:6px}
+  .rcard p{font-size:15px;color:var(--ink-2)}
+  .sending{display:flex;align-items:center;gap:10px;color:var(--muted);font-size:15px}
+  .spin{width:18px;height:18px;border:2.5px solid var(--line);border-top-color:var(--accent);border-radius:50%;animation:sp 1s linear infinite}
+  @keyframes sp{to{transform:rotate(360deg)}}
+  footer{font-size:11px;color:var(--muted);text-align:center;margin-top:18px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <span class="tag">職場Ikigai｜阿維</span>
+    <span class="count" id="count"></span>
+  </header>
+  <div class="bar"><i id="bar"></i></div>
+  <main id="app"></main>
+  <footer>© 阿維團隊｜資料只供團隊內部使用</footer>
+</div>
+
+<script>
+/* ========= 設定 =========
+   將 Google Apps Script 部署後嘅網址貼喺下面（見 README）。 */
+const ENDPOINT = "PASTE_APPS_SCRIPT_URL_HERE";
+
+/* ========= 題目 ========= */
+const ABILITIES = ["自律","責任感","溝通能力","抗壓能力","執行能力","領導能力","團隊合作"];
+const VALUES = ["工作收入","個人成長","時間自由","人脈資源","多勞多得","穩定","社會地位","團隊氣氛"];
+
+const Q = [
+  {id:"intro", type:"intro"},
+  // A
+  {id:"name", sec:"A．你係邊個", title:"點稱呼你？", hint:"花名就得", type:"text", req:true, ph:"例如：Ken"},
+  {id:"school", sec:"A．你係邊個", title:"你讀緊邊間大學？", type:"choice", req:true,
+    opts:["香港大學","香港中文大學","香港科技大學","香港理工大學","香港城市大學","香港浸會大學","嶺南大學","香港教育大學","香港都會大學","香港樹仁大學","恒生大學","內地大學","其他"], other:true},
+  {id:"major", sec:"A．你係邊個", title:"你主修咩？", type:"text", req:true, ph:"例如：BBA、心理學、電腦科學"},
+  {id:"grad", sec:"A．你係邊個", title:"預計幾時畢業？", type:"choice", req:true, two:true,
+    opts:["2026","2027","2028","2029","2030 或之後","已畢業"]},
+  {id:"club", sec:"A．你係邊個", title:"有參加學會或者課外活動嗎？", hint:"選填，例如：商學會、籃球隊、義工團", type:"text", req:false, ph:"冇可以留空"},
+  // B
+  {id:"abilities", sec:"B．你係點嘅人", title:"幫自己打分：你喺以下幾方面有幾強？", hint:"1＝好弱，5＝好強。憑直覺答就得。", type:"rate", req:true, items:ABILITIES},
+  {id:"mbti", sec:"B．你係點嘅人", title:"你嘅 MBTI 係？", hint:"選填，唔知可以直接下一題", type:"text", req:false, ph:"例如：ENFJ"},
+  // C
+  {id:"values", sec:"C．你最重視咩", title:"揀份工嗰陣，你最重視邊 3 樣？", hint:"請揀 3 個", type:"multi", req:true, min:3, max:3, opts:VALUES},
+  // D
+  {id:"plan", sec:"D．你嘅方向", title:"畢業後你打算點？", type:"choice", req:true,
+    opts:["即刻搵全職工","讀碩士／研究生","創業","Gap year／未諗好"]},
+  {id:"follow_major", sec:"D．你嘅方向", title:"你將來揀嘅行業，會唔會跟返主修？", type:"choice", req:true,
+    opts:["會，一定跟","大概會","未必","唔會"]},
+  {id:"startup", sec:"D．你嘅方向", title:"你對創業有幾大興趣？", type:"scale10", req:true, lo:"冇興趣", hi:"好想試"},
+  {id:"invest", sec:"D．你嘅方向", title:"你對投資有幾大興趣？", type:"scale10", req:true, lo:"冇興趣", hi:"非常有興趣"},
+  {id:"salary", sec:"D．你嘅方向", title:"畢業後頭兩年，你理想嘅月薪係？", type:"choice", req:true, two:true,
+    opts:["$18,000 以下","$18,000–22,000","$22,000–26,000","$26,000–30,000","$30,000–40,000","$40,000 以上"]},
+  {id:"circle", sec:"D．你嘅方向", title:"你社交圈子大部分人係？", type:"choice", req:true,
+    opts:["大學同學","中學同學","教會／義工圈子","運動隊","實習或者兼職同事","其他"], other:true},
+  {id:"industry", sec:"D．你嘅方向", title:"你對財富管理或者保險行業有幾了解？", type:"scale5", req:true, lo:"完全唔了解", hi:"好了解"},
+  // E
+  {id:"intern_now", sec:"E．實習", title:"你而家有冇實習？", type:"choice", req:true,
+    opts:["有，做緊","冇，但搵緊","冇，暫時未打算搵"]},
+  {id:"intern_want", sec:"E．實習", title:"如果做實習，你最想攞到咩？", hint:"請揀 2 個", type:"multi", req:true, min:2, max:2,
+    opts:["CV 有嘢寫","實戰經驗","學理財同投資","學創業","識多啲人","試吓自己啱唔啱一行"]},
+  {id:"days", sec:"E．實習", title:"星期一至五，你每星期可以返幾多日？", hint:"每次最少 3 個鐘", type:"choice", req:true,
+    opts:["1 日","2 日","3 日或以上","學期中唔得，暑假先得","暫時唔得"]},
+  // F
+  {id:"phone", sec:"F．聯絡你", title:"你嘅 WhatsApp 電話？", hint:"合適嘅同學，我哋會用 WhatsApp 聯絡你", type:"tel", req:true, ph:"8 位數字"},
+  {id:"ig", sec:"F．聯絡你", title:"你嘅 IG？", hint:"選填", type:"text", req:false, ph:"@"},
+  {id:"referrer", sec:"F．聯絡你", title:"邊個介紹你填呢份問卷？", hint:"選填，冇可以留空", type:"text", req:false, ph:"介紹人名字"},
+  {id:"consent", sec:"最後一步", title:"個人資料收集聲明", type:"consent", req:true},
+  {id:"result", type:"result"}
+];
+
+/* ========= 狀態 ========= */
+const A = {};
+let i = 0;
+const app = document.getElementById("app");
+const realQs = Q.filter(q=>q.type!=="intro"&&q.type!=="result").length;
+
+// 介紹人：網址加 ?ref=名字 會自動填好
+const ref = new URLSearchParams(location.search).get("ref");
+if(ref) A.referrer = ref;
+
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+
+function progress(){
+  const q = Q[i];
+  const n = Q.slice(0,i+1).filter(x=>x.type!=="intro"&&x.type!=="result").length;
+  document.getElementById("bar").style.width = (q.type==="result"?100:(n/realQs*100))+"%";
+  document.getElementById("count").textContent = (q.type==="intro"||q.type==="result")?"":`${n} / ${realQs}`;
+}
+
+function valid(q){
+  const v = A[q.id];
+  if(!q.req) return true;
+  switch(q.type){
+    case "text": return !!(v&&v.trim());
+    case "tel": return !!(v&&/^\+?[\d\s-]{8,15}$/.test(v.trim()));
+    case "choice": return !!v && (v!=="其他" || !!(A[q.id+"_other"]||"").trim());
+    case "multi": return Array.isArray(v)&&v.length>=q.min&&v.length<=q.max;
+    case "scale10": case "scale5": return !!v;
+    case "rate": return v && q.items.every(k=>v[k]);
+    case "consent": return A.consent===true;
+  }
+  return true;
+}
+
+function render(){
+  const q = Q[i]; progress();
+  let h = "";
+  if(q.type==="intro"){
+    h = `<div class="screen on">
+      <div class="sec">2026-27</div>
+      <h1>大學生職涯去向調查</h1>
+      <p class="lead">5 分鐘，睇清你係點嘅人、最重視咩、想行邊條路。填完即刻睇到你嘅「職場關鍵詞」。</p>
+      <ul class="intro-list">
+        <li><span class="dot">1</span><span><b>約 5 分鐘</b>，22 條簡單問題</span></li>
+        <li><span class="dot">2</span><span><b>即時結果</b>：你嘅職場類型同強項</span></li>
+        <li><span class="dot">3</span><span><b>合適嘅同學</b>會獲邀 30 分鐘一對一交流（另有 HK$200 車馬費）</span></li>
+      </ul>
+      <div class="card"><p class="fine">呢份問卷由 AIA 財富管理團隊 leader 阿維設計。團隊開放實習機會俾大學生：每星期返一日，學理財、投資同創業概念，親身體驗呢一行。填問卷唔代表要申請，亦冇任何壓力。</p></div>
+      <div class="nav"><button class="btn primary" onclick="go(1)">開始 →</button></div>
+    </div>`;
+  } else if(q.type==="result"){
+    h = resultHTML();
+  } else {
+    h = `<div class="screen on"><div class="sec">${q.sec}</div><h2>${q.title}</h2>${q.hint?`<p class="hint">${q.hint}</p>`:`<div style="height:12px"></div>`}${body(q)}
+      <div class="err" id="err"></div>
+      <div class="nav">${i>1?`<button class="btn ghost" onclick="go(-1)">←</button>`:""}
+      <button class="btn primary" id="next" onclick="next()" ${valid(q)?"":"disabled"}>${q.type==="consent"?"提交":"下一題"}</button></div></div>`;
+  }
+  app.innerHTML = h;
+  const inp = app.querySelector("input[data-id]");
+  if(inp){ inp.focus({preventScroll:true}); }
+}
+
+function body(q){
+  const v = A[q.id];
+  switch(q.type){
+    case "text": case "tel":
+      return `<input type="${q.type==="tel"?"tel":"text"}" data-id="${q.id}" value="${esc(v||"")}" placeholder="${q.ph||""}" ${q.type==="tel"?'inputmode="tel"':""} oninput="setText('${q.id}',this.value)" onkeydown="if(event.key==='Enter')next()">`;
+    case "choice":
+      return `<div class="opts ${q.two?"two":""}">${q.opts.map(o=>`<button class="opt ${v===o?"sel":""}" onclick="pick('${q.id}',this.dataset.v)" data-v="${esc(o)}">${esc(o)}</button>`).join("")}</div>
+        ${q.other&&v==="其他"?`<div style="height:10px"></div><input type="text" data-id="${q.id}_other" value="${esc(A[q.id+"_other"]||"")}" placeholder="請註明" oninput="setText('${q.id}_other',this.value)">`:""}`;
+    case "multi":
+      return `<div class="opts">${q.opts.map(o=>{const s=(v||[]).includes(o);return `<button class="opt ${s?"sel":""}" onclick="toggle('${q.id}',this.dataset.v)" data-v="${esc(o)}"><span class="k">${s?"✓":""}</span>${esc(o)}</button>`}).join("")}</div>`;
+    case "scale10": case "scale5": {
+      const n = q.type==="scale10"?10:5;
+      return `<div class="scale ${n===5?"five":""}">${Array.from({length:n},(_,k)=>k+1).map(k=>`<button class="${v===k?"sel":""}" onclick="pick('${q.id}',${k})">${k}</button>`).join("")}</div><div class="ends"><span>${q.lo}</span><span>${q.hi}</span></div>`;
+    }
+    case "rate":
+      return `<div class="card">${q.items.map(it=>`<div class="rate-row"><div class="lab">${it}</div><div class="scale five">${[1,2,3,4,5].map(k=>`<button class="${v&&v[it]===k?"sel":""}" onclick="rate('${q.id}','${it}',${k})">${k}</button>`).join("")}</div></div>`).join("")}</div>`;
+    case "consent":
+      return `<div class="consent"><ol>
+        <li><b>收集目的：</b>你提供嘅個人資料會用於（a）本調查嘅統計分析；（b）聯絡你安排面談；（c）向你介紹阿維團隊嘅實習及職業發展機會；（d）處理轉介計劃（如適用）。</li>
+        <li><b>自願提供：</b>提供資料屬自願性質。必填項目如未填寫，我哋可能無法聯絡你安排面談。</li>
+        <li><b>資料轉交：</b>你嘅資料只供阿維團隊內部使用，唔會出售或者提供俾其他第三方作推廣用途。</li>
+        <li><b>保留期限：</b>資料只會保留至達成以上目的所需時間（最長 12 個月），之後會刪除。</li>
+        <li><b>查閱及更正：</b>你有權要求查閱及更正你嘅個人資料，請聯絡阿維（IG：@ahwai.hk）。</li>
+      </ol></div>
+      <label class="check"><input type="checkbox" ${A.consent?"checked":""} onchange="A.consent=this.checked;upd()"><span>我已閱讀並同意以上聲明（必剔）</span></label>
+      <label class="check"><input type="checkbox" ${A.marketing?"checked":""} onchange="A.marketing=this.checked"><span>（選填）我同意阿維團隊日後用 WhatsApp 向我發送職業講座、行業分享等資訊</span></label>`;
+  }
+  return "";
+}
+
+function upd(){ const b=document.getElementById("next"); if(b) b.disabled=!valid(Q[i]); }
+function setText(id,val){ A[id]=val; upd(); }
+function pick(id,val){
+  const q=Q[i]; A[id]=val;
+  if(q.type==="choice"&&q.other&&val==="其他"){ render(); return; }
+  render();
+  if(q.type!=="multi") setTimeout(()=>{ if(Q[i].id===id && valid(q)) next(); }, 220);
+}
+function toggle(id,val){
+  const q=Q[i]; let arr=A[id]||[];
+  if(arr.includes(val)) arr=arr.filter(x=>x!==val);
+  else { if(arr.length>=q.max) arr=arr.slice(1); arr=[...arr,val]; }
+  A[id]=arr; render();
+}
+function rate(id,item,k){ A[id]=Object.assign({},A[id]||{}, {[item]:k}); render(); }
+function go(d){ i=Math.max(0,Math.min(Q.length-1,i+d)); render(); window.scrollTo(0,0); }
+function next(){
+  const q=Q[i];
+  if(!valid(q)){ const e=document.getElementById("err"); if(e) e.textContent = q.type==="tel"?"請輸入有效電話號碼":"請完成呢一題"; return; }
+  go(1);
+  if(q.type==="consent"){ submit(); }
+}
+
+/* ========= 結果 ========= */
+function profile(){
+  const v = A.values||[], s=+A.startup||0, inv=+A.invest||0;
+  const score = {
+    "開拓者": (v.includes("時間自由")?2:0)+(v.includes("多勞多得")?2:0)+(s>=7?2:0)+(A.plan==="創業"?2:0),
+    "成長派": (v.includes("個人成長")?2:0)+(v.includes("人脈資源")?2:0)+(v.includes("團隊氣氛")?1:0)+(inv>=7?1:0),
+    "穩健派": (v.includes("穩定")?3:0)+(v.includes("社會地位")?1:0)+(v.includes("工作收入")?1:0)+(A.follow_major&&A.follow_major.startsWith("會")?1:0)
+  };
+  const type = Object.entries(score).sort((a,b)=>b[1]-a[1])[0][0];
+  const desc = {
+    "開拓者":{line:"你想自己話事，唔想一世被份工定義。", tip:"你需要嘅唔係最穩陣嗰份工，而係一個可以邊做邊學、做得多就攞得多嘅地方。", q:"如果唔使擔心失敗，你最想試做邊一行？"},
+    "成長派":{line:"你重視學到嘢、識到人，多過眼前份糧。", tip:"頭幾年揀「跟邊個學」同「喺咩環境」，往往比揀公司名更影響你行得幾遠。", q:"你身邊有冇一個人，係你想五年後變成佢咁？"},
+    "穩健派":{line:"你想一步一步行，先打好基礎。", tip:"穩定唔等於唔郁。越早識理財同投資，越有底氣揀自己想要嘅路。", q:"你心目中「穩定」係幾錢、幾多年、定係一種感覺？"}
+  }[type];
+  const ab = A.abilities||{};
+  const top = Object.entries(ab).sort((a,b)=>b[1]-a[1]).slice(0,2).map(x=>x[0]);
+  return {type, ...desc, top, values:v};
+}
+
+function resultHTML(){
+  const p = profile();
+  return `<div class="screen on">
+    <div class="result-hero"><div class="sec">你嘅職場關鍵詞</div><h1>${p.type}</h1><p>${p.line}</p></div>
+    <div class="card rcard"><h3>你最重視</h3><div class="pills">${p.values.map(x=>`<span class="pill">${esc(x)}</span>`).join("")}</div></div>
+    <div class="card rcard"><h3>你自評最強</h3><div class="pills">${p.top.map(x=>`<span class="pill">${esc(x)}</span>`).join("")}</div></div>
+    <div class="card rcard"><h3>俾你嘅一句</h3><p>${p.tip}</p></div>
+    <div class="card rcard"><h3>問問自己</h3><p>${p.q}</p></div>
+    <div class="card rcard" id="status"><div class="sending"><span class="spin"></span>提交緊…</div></div>
+  </div>`;
+}
+
+/* ========= 提交 ========= */
+function flatten(){
+  const p = profile(), ab=A.abilities||{};
+  const row = {
+    timestamp: new Date().toISOString(),
+    name:A.name, school:A.school==="其他"?("其他："+(A.school_other||"")):A.school, major:A.major, grad:A.grad, club:A.club||"",
+    mbti:A.mbti||"",
+    values:(A.values||[]).join("、"),
+    plan:A.plan, follow_major:A.follow_major, startup:A.startup, invest:A.invest, salary:A.salary,
+    circle:A.circle==="其他"?("其他："+(A.circle_other||"")):A.circle, industry:A.industry,
+    intern_now:A.intern_now, intern_want:(A.intern_want||[]).join("、"), days:A.days,
+    phone:A.phone, ig:A.ig||"", referrer:A.referrer||"",
+    consent:A.consent?"同意":"", marketing:A.marketing?"同意":"",
+    result_type:p.type, priority:priority()
+  };
+  ABILITIES.forEach(k=>row["ab_"+k]=ab[k]||"");
+  return row;
+}
+function priority(){
+  const ab=A.abilities||{}, d=A.days||"", s=+A.startup||0, inv=+A.invest||0, v=A.values||[];
+  const canWork = ["1 日","2 日","3 日或以上"].includes(d);
+  if(canWork && (s>=7||inv>=7) && ((ab["自律"]||0)>=4||(ab["責任感"]||0)>=4)) return "優先約";
+  if(canWork || d.startsWith("學期中") || v.includes("多勞多得") || v.includes("時間自由")) return "其次";
+  return "唔約（邀請轉介）";
+}
+async function submit(){
+  const data = flatten();
+  const done = ok => {
+    const el = document.getElementById("status"); if(!el) return;
+    el.innerHTML = ok
+      ? `<h3>多謝你完成 🙌</h3><p>合適嘅同學，我哋會喺 3 個工作日內用 WhatsApp 邀請你做 30 分鐘一對一交流（另有 HK$200 車馬費）。身邊有同學都想睇吓自己嘅職場關鍵詞？將呢個網頁 send 俾佢就得。</p>`
+      : `<h3>提交唔到</h3><p>網絡好似有啲問題。麻煩截圖呢頁，WhatsApp 或者 IG（@ahwai.hk）send 俾阿維，多謝你！</p>`;
+  };
+  try{
+    if(!ENDPOINT || ENDPOINT.startsWith("PASTE")) throw new Error("no endpoint");
+    await fetch(ENDPOINT,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(data)});
+    done(true);
+  }catch(e){ console.warn(e); done(false); }
+}
+
+render();
+</script>
+</body>
+</html>
